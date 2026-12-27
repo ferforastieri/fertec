@@ -1,6 +1,12 @@
-import type { MetadataRoute } from 'next'
+import type {MetadataRoute} from 'next'
 import {siteUrl} from './seo'
 
-export const dynamic='force-static'
+export const dynamic = 'force-static'
 
-export default function robots():MetadataRoute.Robots{return{rules:{userAgent:'*',allow:'/'},sitemap:new URL('/sitemap.xml',siteUrl).href,host:siteUrl.origin}}
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {userAgent: '*', allow: '/', disallow: ['/admin', '/api/']},
+    sitemap: new URL('/sitemap.xml', siteUrl).href,
+    host: siteUrl.origin,
+  }
+}

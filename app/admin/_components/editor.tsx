@@ -2,14 +2,16 @@
 
 import {useEffect, useMemo, useState, type ReactNode} from 'react'
 import type {Project, Revision, SiteContent} from '@/lib/content/types'
+import {ArticlesEditor} from './articles-editor'
 
-type Tab = 'perfil' | 'textos' | 'curriculo' | 'projetos' | 'historico'
+type Tab = 'perfil' | 'textos' | 'curriculo' | 'projetos' | 'artigos' | 'historico'
 
 const tabs: {id: Tab; label: string}[] = [
   {id: 'perfil', label: 'Perfil'},
   {id: 'textos', label: 'Textos'},
   {id: 'curriculo', label: 'Currículo'},
   {id: 'projetos', label: 'Projetos'},
+  {id: 'artigos', label: 'Artigos'},
   {id: 'historico', label: 'Histórico'},
 ]
 
@@ -389,6 +391,8 @@ export function Editor({email}: {email: string}) {
             ))}
           </div>
         )}
+
+        {tab === 'artigos' && <ArticlesEditor />}
 
         {tab === 'historico' && (
           <div className="grid gap-3">

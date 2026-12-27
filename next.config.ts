@@ -7,6 +7,16 @@ const config: NextConfig = {
   trailingSlash: true,
   compress: true,
   images:{unoptimized:true,remotePatterns:[{protocol:'https',hostname:'images.unsplash.com'}]},
+  async redirects(){
+    return [
+      {source:'/curriculo',destination:'/#curriculo',permanent:true},
+      {source:'/curriculo/',destination:'/#curriculo',permanent:true},
+      {source:'/projetos',destination:'/#projetos',permanent:true},
+      {source:'/projetos/',destination:'/#projetos',permanent:true},
+      {source:'/projetos/:slug',destination:'/#projetos',permanent:true},
+      {source:'/projetos/:slug/',destination:'/#projetos',permanent:true},
+    ]
+  },
   async headers(){
     return [{
       source:'/:path*',

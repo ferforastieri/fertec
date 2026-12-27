@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "jobTitle": "Full-stack Software Engineer",
+    "location": "Sorocaba, São Paulo, Brazil"
+  },
+  "metadataDescription": "Portfolio of Fernando Forastieri, full-stack software engineer. Projects in Next.js, React, Node.js, mobile apps, AI and infrastructure.",
+  "copy": {
+    "homePassion": "Passionate about interfaces, AI and Hardware",
+    "homeRole": "Computer Engineer\npostgraduate in Project Management.",
+    "homeAbout": "Complex systems and mobile applications,\nREST APIs and complete SaaS platforms.",
+    "profileSignature": "Fernando Forastieri",
+    "profileIntroduction": "Full-stack developer focused on management and user experience with AI.",
+    "resumeSummary": "I build complete digital products, connecting careful interfaces, APIs, mobile applications, data and infrastructure. My background in engineering, software and artificial intelligence supports sound technical decisions without losing focus on human experience.",
+    "resumeRole": "Software Engineer · Full-stack",
+    "resumeLocation": "Sorocaba, São Paulo · Brazil",
+    "resumeEyebrow": "Professional resume",
+    "resumeTitle": "Fernando Forastieri",
+    "downloadFileName": "fernando-forastieri-resume.pdf"
+  },
+  "experience": {
+    "smart": {
+      "company": "Smart S.A",
+      "role": "Full-stack Developer · Junior → Mid-level",
+      "location": "Sorocaba, SP",
+      "period": "Jun 2023 — present",
+      "description": "Development of web and mobile platforms, APIs and internal systems, from feature definition to architecture, testing, performance, integrations and product evolution."
+    },
+    "inet": {
+      "company": "4iNet Operator",
+      "role": "Network Technician",
+      "location": "Sorocaba, SP",
+      "period": "Jan — Jul 2023",
+      "description": "Configuration and maintenance of networks and communication systems, technical support, connectivity and infrastructure incident resolution."
+    },
+    "getninjas": {
+      "company": "GetNinjas",
+      "role": "IT Technician",
+      "location": "São Paulo, Brazil",
+      "period": "2015 — 2023",
+      "description": "Hardware and software support, local network installation, maintenance, security and technical documentation for clients."
+    }
+  },
+  "education": {
+    "administration": {
+      "school": "Colégio Apolo",
+      "course": "Technical Degree in Business Administration",
+      "period": "Jan 2015 — Dec 2017",
+      "note": ""
+    },
+    "it": {
+      "school": "ETEC Fernando Prestes",
+      "course": "IT Technician",
+      "period": "Jan 2017 — Dec 2019",
+      "note": ""
+    },
+    "systems": {
+      "school": "Paulista University · UNIP",
+      "course": "Systems Analysis and Development",
+      "period": "Jan 2019 — Dec 2022",
+      "note": "Completed concurrently with Computer Engineering"
+    },
+    "computer": {
+      "school": "Facens University Center",
+      "course": "Computer Engineering",
+      "period": "Jan 2017 — Dec 2023",
+      "note": "Completed concurrently with Systems Analysis"
+    },
+    "ai": {
+      "school": "Paulista University · UNIP Sorocaba",
+      "course": "Postgraduate Degree in Artificial Intelligence",
+      "period": "Jan 2022 — Dec 2024",
+      "note": ""
+    },
+    "projectManagement": {
+      "school": "Getulio Vargas Foundation · FGV",
+      "course": "Master’s Degree in IT Project Management",
+      "period": "Jan 2024 — present",
+      "note": ""
+    }
+  },
+  "resumeLanguages": {
+    "portuguese": {
+      "name": "Portuguese",
+      "level": "Native",
+      "cefr": "C2"
+    },
+    "english": {
+      "name": "English",
+      "level": "Intermediate",
+      "cefr": "B1"
+    }
+  },
+  "resumeSkills": {
+    "frontend": [
+      "React",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Design Systems"
+    ],
+    "backend": [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "REST APIs",
+      "WebSockets"
+    ],
+    "data": [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Firebase"
+    ],
+    "delivery": [
+      "Docker",
+      "Git",
+      "Tests",
+      "Infrastructure",
+      "Networks"
+    ],
+    "management": [
+      "Project management",
+      "Technical leadership",
+      "Communication",
+      "Planning",
+      "Collaboration"
+    ]
+  },
+  "projectDescriptions": {
+    "miraj": "MMORPG rebuilt as a platform with portal, launcher, C++ client, .NET API and distributed game services.",
+    "fertec": "This portfolio: an editorial Next.js experience with themes, languages and terminal transitions.",
+    "atacte": "Personal password and secure notes manager with encryption, two-factor authentication and a mobile app.",
+    "valk": "React component library with a CLI, themes and fully customizable components.",
+    "vendedor": "Sales management system with orders, routes, customers, reports and web and mobile applications.",
+    "smart": "Loyalty platform with points, rewards, campaigns, gift cards, reports and a complete administrative dashboard.",
+    "parceiro": "Distributor platform with inventory, distribution, mobile operations and an analytics dashboard.",
+    "pintor": "Product, color and loyalty ecosystem with a mobile app, web dashboard and integrated services.",
+    "dashboard": "Full-stack laboratory for dashboards, visualizations and data experiments.",
+    "gabriel": "Architecture studio website built with Next.js and Clean Architecture principles.",
+    "recomenda": "Recommendation system with applications, a web dashboard, modular backend and dedicated notification service.",
+    "leoplus": "Multi-partner loyalty program with campaigns, rewards and API integrations.",
+    "mimelie": "Commerce monorepo with storefront, operations dashboard, transactional API, shared domain and integration workers.",
+    "miriam": "Vue artistic portfolio with six languages, categorized galleries, PDF resume and static SEO.",
+    "familia": "Flutter family app with modular backend, chat, memories, lists, location and real-time notifications.",
+    "clienterei": "Omnichannel orders and benefits platform with Clean Architecture, React dashboard, Expo app and multiple integrations.",
+    "imperio": "Delivery ecosystem with app, web store, dashboard, payments, real-time orders and GCP infrastructure.",
+    "morelli": "Loyalty and sell-out platform with points, rewards, fraud review, receipt scanning and administrative operations.",
+    "rehau": "Loyalty program with CQRS, asynchronous sales OCR, points, prize wheel, rewards and redemptions.",
+    "sw-platform": "Clube Pro Pintor web platform with loyalty, training, content, fraud prevention and reports.",
+    "vendedor-ia": "AI sales assistant with data tools, RAG, reports, alerts and scheduled actions."
+  }
+}

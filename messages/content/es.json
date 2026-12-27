@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "jobTitle": "Ingeniero de Software Fullstack",
+    "location": "Sorocaba, São Paulo, Brasil"
+  },
+  "metadataDescription": "Portafolio de Fernando Forastieri, ingeniero de software fullstack. Proyectos en Next.js, React, Node.js, aplicaciones móviles, IA e infraestructura.",
+  "copy": {
+    "homePassion": "Apasionado por interfaces, IA y Hardware",
+    "homeRole": "Ingeniero Informático\nposgraduado en Gestión de Proyectos.",
+    "homeAbout": "Sistemas complejos y aplicaciones móviles,\nAPIs REST y plataformas SaaS completas.",
+    "profileSignature": "Fernando Forastieri",
+    "profileIntroduction": "Desarrollador fullstack enfocado en gestión y experiencia de usuario con IA.",
+    "resumeSummary": "Construyo productos digitales completos conectando interfaces cuidadas, APIs, aplicaciones móviles, datos e infraestructura. Mi formación en ingeniería, software e inteligencia artificial sustenta decisiones técnicas sin perder el foco en la experiencia humana.",
+    "resumeRole": "Ingeniero de Software · Fullstack",
+    "resumeLocation": "Sorocaba, São Paulo · Brasil",
+    "resumeEyebrow": "Currículum profesional",
+    "resumeTitle": "Fernando Forastieri",
+    "downloadFileName": "curriculum-fernando-forastieri.pdf"
+  },
+  "experience": {
+    "smart": {
+      "company": "Smart S.A",
+      "role": "Desarrollador Fullstack · Junior → Semi Senior",
+      "location": "Sorocaba, SP",
+      "period": "Jun 2023 — actualidad",
+      "description": "Desarrollo de plataformas web y móviles, APIs y sistemas internos, desde la definición de funcionalidades hasta arquitectura, pruebas, rendimiento, integraciones y evolución del producto."
+    },
+    "inet": {
+      "company": "4iNet Operadora",
+      "role": "Técnico de Redes",
+      "location": "Sorocaba, SP",
+      "period": "Ene — Jul 2023",
+      "description": "Configuración y mantenimiento de redes y sistemas de comunicación, soporte técnico, conectividad y resolución de incidentes de infraestructura."
+    },
+    "getninjas": {
+      "company": "GetNinjas",
+      "role": "Técnico Informático",
+      "location": "São Paulo, Brasil",
+      "period": "2015 — 2023",
+      "description": "Soporte de hardware y software, instalación de redes locales, mantenimiento, seguridad y documentación técnica para clientes."
+    }
+  },
+  "education": {
+    "administration": {
+      "school": "Colégio Apolo",
+      "course": "Técnico en Administración",
+      "period": "Ene 2015 — Dic 2017",
+      "note": ""
+    },
+    "it": {
+      "school": "ETEC Fernando Prestes",
+      "course": "Técnico en Informática",
+      "period": "Ene 2017 — Dic 2019",
+      "note": ""
+    },
+    "systems": {
+      "school": "Universidad Paulista · UNIP",
+      "course": "Análisis y Desarrollo de Sistemas",
+      "period": "Ene 2019 — Dic 2022",
+      "note": "Realizado simultáneamente con Ingeniería Informática"
+    },
+    "computer": {
+      "school": "Centro Universitario Facens",
+      "course": "Ingeniería Informática",
+      "period": "Ene 2017 — Dic 2023",
+      "note": "Realizado simultáneamente con Análisis de Sistemas"
+    },
+    "ai": {
+      "school": "Universidad Paulista · UNIP Sorocaba",
+      "course": "Posgrado en Inteligencia Artificial",
+      "period": "Ene 2022 — Dic 2024",
+      "note": ""
+    },
+    "projectManagement": {
+      "school": "Fundación Getulio Vargas · FGV",
+      "course": "Maestría en Gestión de Proyectos de TI",
+      "period": "Ene 2024 — actualidad",
+      "note": ""
+    }
+  },
+  "resumeLanguages": {
+    "portuguese": {
+      "name": "Portugués",
+      "level": "Nativo",
+      "cefr": "C2"
+    },
+    "english": {
+      "name": "Inglés",
+      "level": "Intermedio",
+      "cefr": "B1"
+    }
+  },
+  "resumeSkills": {
+    "frontend": [
+      "React",
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "Sistemas de diseño"
+    ],
+    "backend": [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "REST APIs",
+      "WebSockets"
+    ],
+    "data": [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Firebase"
+    ],
+    "delivery": [
+      "Docker",
+      "Git",
+      "Pruebas",
+      "Infraestructura",
+      "Redes"
+    ],
+    "management": [
+      "Gestión de proyectos",
+      "Liderazgo técnico",
+      "Comunicación",
+      "Planificación",
+      "Colaboración"
+    ]
+  },
+  "projectDescriptions": {
+    "miraj": "MMORPG reconstruido como plataforma con portal, launcher, cliente C++, API .NET y servicios de juego distribuidos.",
+    "fertec": "Este portafolio: una experiencia editorial en Next.js con temas, idiomas y transiciones de terminal.",
+    "atacte": "Gestor personal de contraseñas y notas seguras con cifrado, autenticación de dos factores y aplicación móvil.",
+    "valk": "Biblioteca de componentes React con CLI, temas y componentes totalmente personalizables.",
+    "vendedor": "Sistema de gestión comercial con pedidos, rutas, clientes, informes y aplicaciones web y móvil.",
+    "smart": "Plataforma de fidelización con puntos, canjes, campañas, tarjetas regalo, informes y un panel administrativo completo.",
+    "parceiro": "Plataforma para distribuidores con inventario, distribución, operación móvil y dashboard analítico.",
+    "pintor": "Ecosistema de productos, colores y fidelización con aplicación móvil, panel web y servicios integrados.",
+    "dashboard": "Laboratorio fullstack para dashboards, visualizaciones y experimentos con datos.",
+    "gabriel": "Sitio institucional de arquitectura creado con Next.js y principios de Clean Architecture.",
+    "recomenda": "Sistema de recomendaciones con aplicaciones, panel web, backend modular y servicio dedicado de notificaciones.",
+    "leoplus": "Programa de fidelización con múltiples socios, campañas, recompensas e integraciones por APIs.",
+    "mimelie": "Monorepo de comercio con tienda, panel operativo, API transaccional, dominio compartido y workers de integración.",
+    "miriam": "Portafolio artístico en Vue con seis idiomas, galerías por categoría, currículum en PDF y SEO estático.",
+    "familia": "Aplicación familiar Flutter con backend modular, chat, recuerdos, listas, ubicación y notificaciones en tiempo real.",
+    "clienterei": "Plataforma omnicanal de pedidos y beneficios con Clean Architecture, panel React, app Expo y múltiples integraciones.",
+    "imperio": "Ecosistema de delivery con app, tienda web, panel, pagos, pedidos en tiempo real e infraestructura GCP.",
+    "morelli": "Plataforma de fidelización y sell-out con puntos, premios, antifraude, lectura de comprobantes y operación administrativa.",
+    "rehau": "Programa de fidelización con CQRS, OCR asíncrono de ventas, puntos, ruleta, premios y canjes.",
+    "sw-platform": "Plataforma web Clube Pro Pintor con fidelización, formación, contenido, antifraude e informes.",
+    "vendedor-ia": "Asistente comercial con agente de IA, herramientas de datos, RAG, informes, alertas y programación."
+  }
+}
