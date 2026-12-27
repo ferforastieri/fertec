@@ -1,7 +1,6 @@
 'use client'
 
 import {useTranslations} from 'next-intl'
-import {TypedText} from '@/app/components/ui/typed-text'
 import {HomePillLink} from '@/app/components/ui/home-pill-link'
 import {useProjects, useSite} from '@/app/components/providers/content-provider'
 import {useResumeDownload} from './use-resume-download'
@@ -40,16 +39,18 @@ export function CornerDetails() {
       </aside>
 
       <aside className="hero-fade absolute bottom-2 left-0 z-20 hidden w-[min(22vw,240px)] text-left text-soft md:block">
-        <p className="m-0 origin-left -rotate-2 font-display text-[clamp(24px,2vw,30px)] leading-none italic"><TypedText text={t('resumeEyebrow')} /></p>
-        <p className="mt-3 mb-0 max-w-[34ch] text-xs leading-[1.55] font-[560] text-soft"><TypedText text={t('resumeIntro')} /></p>
+        <p className="m-0 origin-left -rotate-2 font-display text-[clamp(24px,2vw,30px)] leading-none italic">{t('resumeEyebrow')}</p>
+        <p className="mt-3 mb-0 max-w-[34ch] text-xs leading-[1.55] font-[560] text-soft">{t('resumeIntro')}</p>
         <HomePillLink className="mt-3" href="#curriculo" label={t('resumeCta')} arrow="down" />
       </aside>
 
       <aside className="hero-fade absolute right-0 bottom-2 z-20 hidden w-[min(22vw,240px)] text-right text-soft md:block" aria-label={t('metricsAria')}>
         <p className="m-0 origin-right -rotate-2 font-display text-[clamp(24px,2vw,30px)] leading-[.92] italic">
-          <TypedText text={`${site.metrics.years} ${t('experienceLabel').toLowerCase()}`} />
+          {site.metrics.years} {t('experienceLabel').toLowerCase()}
         </p>
-        <TypedText className="mt-4 ml-auto block max-w-[34ch] text-xs leading-[1.55] font-[560] text-soft" text={`${projects.length} ${t('projectsLabel').toLowerCase()}`} />
+        <p className="mt-4 ml-auto mb-0 block max-w-[34ch] text-xs leading-[1.55] font-[560] text-soft">
+          {projects.length} {t('projectsLabel').toLowerCase()}
+        </p>
         <HomePillLink className="mt-4" href="#projetos" label={t('projectsCta')} arrow="down" />
       </aside>
     </>

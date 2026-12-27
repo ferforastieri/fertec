@@ -4,7 +4,6 @@ import {useEffect} from 'react'
 import Image from 'next/image'
 import {useTranslations} from 'next-intl'
 import {HomePillLink} from '@/app/components/ui/home-pill-link'
-import {TypedText} from '@/app/components/ui/typed-text'
 import {useSite} from '@/app/components/providers/content-provider'
 import {AnimatedIdentity} from './animated-identity'
 import {CornerDetails} from './corner-details'
@@ -71,27 +70,27 @@ export function Hero() {
 
         <div className="order-2 grid w-full gap-2 text-center text-[15px] leading-[1.6] text-[color-mix(in_srgb,var(--paper)_90%,transparent)] md:hidden">
           <span className="text-[10px] font-[760] tracking-[.18em] text-[color-mix(in_srgb,var(--paper)_70%,transparent)] uppercase">{t('aboutLabel')}</span>
-          <p className="m-0 whitespace-pre-line"><TypedText text={site.copy.homeAbout} /></p>
+          <p className="m-0 whitespace-pre-line">{site.copy.homeAbout}</p>
         </div>
 
         <CornerDetails />
 
         <div className="order-4 w-full border-t border-[color-mix(in_srgb,var(--paper)_24%,transparent)] pt-6 text-center md:hidden">
           <p className="m-0 origin-center -rotate-2 font-display text-[clamp(2.2rem,9vw,2.75rem)] leading-none italic">
-            <TypedText text={site.copy.profileSignature} />
+            {site.copy.profileSignature}
           </p>
           <p className="mx-auto mt-3 mb-0 max-w-[36ch] text-sm leading-[1.55] font-[560] text-soft">
-            <TypedText text={site.copy.profileIntroduction} />
+            {site.copy.profileIntroduction}
           </p>
           <HomePillLink className="mt-4 w-full" href={`mailto:${site.contacts.email}`} label={t('contactCta')} />
         </div>
 
         <aside className="hero-fade absolute top-0 right-0 z-20 hidden w-[min(24vw,250px)] text-right text-soft md:block">
           <p className="m-0 origin-right -rotate-3 font-display text-[clamp(24px,2.2vw,32px)] leading-none italic">
-            <TypedText text={site.copy.profileSignature} />
+            {site.copy.profileSignature}
           </p>
           <p className="mt-2 mb-0 ml-auto max-w-[30ch] text-[11px] leading-[1.45] font-[560] text-[color-mix(in_srgb,var(--paper)_88%,transparent)]">
-            <TypedText text={site.copy.profileIntroduction} />
+            {site.copy.profileIntroduction}
           </p>
           <HomePillLink className="mt-2" href={site.contacts.linkedin} label={t('contactCta')} external />
         </aside>
