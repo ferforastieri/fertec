@@ -1,8 +1,8 @@
 'use client'
 
-import {useEffect,useRef} from 'react'
+import {useEffect, useRef} from 'react'
 
-const vertexShader=`
+const vertexShader = `
 attribute vec2 a_position;
 varying vec2 v_uv;
 void main(){
@@ -10,7 +10,7 @@ void main(){
   gl_Position=vec4(a_position,0.0,1.0);
 }`
 
-const simulationShader=`
+const simulationShader = `
 precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_state;
@@ -30,7 +30,7 @@ void main(){
   gl_FragColor=vec4(next*.5+.5,state.r,0.0,1.0);
 }`
 
-const renderShader=`
+const renderShader = `
 precision highp float;
 varying vec2 v_uv;
 uniform sampler2D u_state;
@@ -68,177 +68,232 @@ void main(){
   gl_FragColor=vec4(color,1.0);
 }`
 
-function createShader(gl:WebGLRenderingContext,type:number,source:string){
-  const shader=gl.createShader(type)
-  if(!shader)return null
-  gl.shaderSource(shader,source)
+function createShader(gl: WebGLRenderingContext, type: number, source: string) {
+  const shader = gl.createShader(type)
+  if (!shader) return null
+  gl.shaderSource(shader, source)
   gl.compileShader(shader)
-  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){gl.deleteShader(shader);return null}
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    gl.deleteShader(shader)
+    return null
+  }
   return shader
 }
 
-function createProgram(gl:WebGLRenderingContext,fragmentSource:string){
-  const vertex=createShader(gl,gl.VERTEX_SHADER,vertexShader)
-  const fragment=createShader(gl,gl.FRAGMENT_SHADER,fragmentSource)
-  if(!vertex||!fragment)return null
-  const program=gl.createProgram()
-  if(!program)return null
-  gl.attachShader(program,vertex)
-  gl.attachShader(program,fragment)
+function createProgram(gl: WebGLRenderingContext, fragmentSource: string) {
+  const vertex = createShader(gl, gl.VERTEX_SHADER, vertexShader)
+  const fragment = createShader(gl, gl.FRAGMENT_SHADER, fragmentSource)
+  if (!vertex || !fragment) return null
+  const program = gl.createProgram()
+  if (!program) return null
+  gl.attachShader(program, vertex)
+  gl.attachShader(program, fragment)
   gl.linkProgram(program)
   gl.deleteShader(vertex)
   gl.deleteShader(fragment)
-  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return null}
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteProgram(program)
+    return null
+  }
   return program
 }
 
-const defaultImage='https://images.pexels.com/photos/5408005/pexels-photo-5408005.jpeg?auto=compress&cs=tinysrgb&w=1920'
+const defaultImage = '/assets/hero-backdrop.webp'
 
-export function SignalSurface(){
-  const canvas=useRef<HTMLCanvasElement>(null)
+/** Malha reativa do hero original, agora limitada à seção do hero. */
+export function SignalSurface() {
+  const canvas = useRef<HTMLCanvasElement>(null)
 
-  useEffect(()=>{
-    const element=canvas.current
-    if(!element||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    const interactive=matchMedia('(hover: hover) and (pointer: fine)').matches
-    const gl=element.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false})
-    if(!gl)return
-    const simulation=createProgram(gl,simulationShader)
-    const render=createProgram(gl,renderShader)
-    if(!simulation||!render)return
+  useEffect(() => {
+    const element = canvas.current
+    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const interactive = matchMedia('(hover: hover) and (pointer: fine)').matches
+    const gl = element.getContext('webgl', {alpha: false, antialias: false, premultipliedAlpha: false})
+    if (!gl) return
+    const simulation = createProgram(gl, simulationShader)
+    const render = createProgram(gl, renderShader)
+    if (!simulation || !render) return
 
-    const buffer=gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW)
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW)
 
-    const stateSize=interactive?384:192
-    const initialState=new Uint8Array(stateSize*stateSize*4)
-    for(let index=0;index<initialState.length;index+=4){initialState[index]=128;initialState[index+1]=128;initialState[index+3]=255}
-    const textures:Array<WebGLTexture>=[]
-    const framebuffers:Array<WebGLFramebuffer>=[]
-    for(let index=0;index<2;index++){
-      const texture=gl.createTexture()!
-      gl.bindTexture(gl.TEXTURE_2D,texture)
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,stateSize,stateSize,0,gl.RGBA,gl.UNSIGNED_BYTE,initialState)
-      const framebuffer=gl.createFramebuffer()!
-      gl.bindFramebuffer(gl.FRAMEBUFFER,framebuffer)
-      gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0)
+    const stateSize = interactive ? 384 : 192
+    const initialState = new Uint8Array(stateSize * stateSize * 4)
+    for (let index = 0; index < initialState.length; index += 4) {
+      initialState[index] = 128
+      initialState[index + 1] = 128
+      initialState[index + 2] = 128
+      initialState[index + 3] = 255
+    }
+    const textures: Array<WebGLTexture> = []
+    const framebuffers: Array<WebGLFramebuffer> = []
+    for (let index = 0; index < 2; index++) {
+      const texture = gl.createTexture()!
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, stateSize, stateSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, initialState)
+      const framebuffer = gl.createFramebuffer()!
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
       textures.push(texture)
       framebuffers.push(framebuffer)
     }
 
-    const imageTexture=gl.createTexture()!
-    gl.bindTexture(gl.TEXTURE_2D,imageTexture)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([24,23,20,255]))
-    let imageAspect=1.5
-    const image=new Image()
-    image.crossOrigin='anonymous'
-    image.src=defaultImage
-    image.onload=()=>{
-      imageAspect=image.naturalWidth/image.naturalHeight
-      gl.bindTexture(gl.TEXTURE_2D,imageTexture)
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1)
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
-      if(!interactive)renderFrame()
+    const imageTexture = gl.createTexture()!
+    gl.bindTexture(gl.TEXTURE_2D, imageTexture)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([24, 23, 20, 255]))
+    let imageAspect = 1600 / 2405
+    const image = new Image()
+    image.src = defaultImage
+    image.onload = () => {
+      imageAspect = image.naturalWidth / image.naturalHeight
+      gl.bindTexture(gl.TEXTURE_2D, imageTexture)
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1)
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+      if (!interactive || !visible) renderFrame()
     }
 
-    const positionLocation=new Map<WebGLProgram,number>()
-    const useProgram=(program:WebGLProgram)=>{
+    const positionLocation = new Map<WebGLProgram, number>()
+    const useProgram = (program: WebGLProgram) => {
       gl.useProgram(program)
-      let location=positionLocation.get(program)
-      if(location===undefined){location=gl.getAttribLocation(program,'a_position');positionLocation.set(program,location)}
-      gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
+      let location = positionLocation.get(program)
+      if (location === undefined) {
+        location = gl.getAttribLocation(program, 'a_position')
+        positionLocation.set(program, location)
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
       gl.enableVertexAttribArray(location)
-      gl.vertexAttribPointer(location,2,gl.FLOAT,false,0,0)
+      gl.vertexAttribPointer(location, 2, gl.FLOAT, false, 0, 0)
     }
-    const uniform=(program:WebGLProgram,name:string)=>gl.getUniformLocation(program,name)
-    const resize=()=>{
-      const ratio=interactive?Math.min(devicePixelRatio,1.5):1
-      element.width=Math.round(innerWidth*ratio)
-      element.height=Math.round(innerHeight*ratio)
+    const uniform = (program: WebGLProgram, name: string) => gl.getUniformLocation(program, name)
+    const resize = () => {
+      const ratio = interactive ? Math.min(devicePixelRatio, 1.5) : 1
+      const width = Math.max(1, element.clientWidth)
+      const height = Math.max(1, element.clientHeight)
+      element.width = Math.round(width * ratio)
+      element.height = Math.round(height * ratio)
     }
     resize()
-    let viewportWidth=innerWidth
+    let viewportWidth = element.clientWidth
 
-    let source=0
-    let target=1
-    let frame=0
-    let pendingDrop:{x:number;y:number;strength:number}|null=null
-    let previousPoint:{x:number;y:number;time:number}|null=null
-    const pointerMove=(event:PointerEvent)=>{
-      if(event.pointerType!=='mouse')return
-      const now=performance.now()
-      const elapsed=Math.max(8,now-(previousPoint?.time??now-16))
-      const distance=previousPoint?Math.hypot(event.clientX-previousPoint.x,event.clientY-previousPoint.y):0
-      pendingDrop={x:event.clientX/innerWidth,y:1-event.clientY/innerHeight,strength:Math.min(.24,.07+distance/elapsed*.018)}
-      previousPoint={x:event.clientX,y:event.clientY,time:now}
+    let source = 0
+    let target = 1
+    let frame = 0
+    let visible = true
+    let pendingDrop: {x: number; y: number; strength: number} | null = null
+    let previousPoint: {x: number; y: number; time: number} | null = null
+    const pointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      const rect = element.getBoundingClientRect()
+      const x = (event.clientX - rect.left) / rect.width
+      const y = 1 - (event.clientY - rect.top) / rect.height
+      if (x < 0 || x > 1 || y < 0 || y > 1) {
+        previousPoint = null
+        pendingDrop = null
+        return
+      }
+      const now = performance.now()
+      const elapsed = Math.max(8, now - (previousPoint?.time ?? now - 16))
+      const distance = previousPoint ? Math.hypot(event.clientX - previousPoint.x, event.clientY - previousPoint.y) : 0
+      pendingDrop = {x, y, strength: Math.min(.24, .07 + distance / elapsed * .018)}
+      previousPoint = {x: event.clientX, y: event.clientY, time: now}
     }
-    const pointerLeave=()=>{previousPoint=null;pendingDrop=null}
+    const pointerLeave = () => {
+      previousPoint = null
+      pendingDrop = null
+    }
 
-    const renderFrame=()=>{
+    const renderFrame = () => {
       useProgram(simulation)
-      gl.bindFramebuffer(gl.FRAMEBUFFER,framebuffers[target])
-      gl.viewport(0,0,stateSize,stateSize)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffers[target])
+      gl.viewport(0, 0, stateSize, stateSize)
       gl.activeTexture(gl.TEXTURE0)
-      gl.bindTexture(gl.TEXTURE_2D,textures[source])
-      gl.uniform1i(uniform(simulation,'u_state'),0)
-      gl.uniform2f(uniform(simulation,'u_texel'),1/stateSize,1/stateSize)
-      gl.uniform2f(uniform(simulation,'u_drop'),pendingDrop?.x??-2,pendingDrop?.y??-2)
-      gl.uniform1f(uniform(simulation,'u_radius'),.018)
-      gl.uniform1f(uniform(simulation,'u_strength'),pendingDrop?.strength??0)
-      gl.uniform1f(uniform(simulation,'u_damping'),.986)
-      gl.drawArrays(gl.TRIANGLES,0,6)
-      ;[source,target]=[target,source]
-      pendingDrop=null
+      gl.bindTexture(gl.TEXTURE_2D, textures[source])
+      gl.uniform1i(uniform(simulation, 'u_state'), 0)
+      gl.uniform2f(uniform(simulation, 'u_texel'), 1 / stateSize, 1 / stateSize)
+      gl.uniform2f(uniform(simulation, 'u_drop'), pendingDrop?.x ?? -2, pendingDrop?.y ?? -2)
+      gl.uniform1f(uniform(simulation, 'u_radius'), .018)
+      gl.uniform1f(uniform(simulation, 'u_strength'), pendingDrop?.strength ?? 0)
+      gl.uniform1f(uniform(simulation, 'u_damping'), .986)
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
+      ;[source, target] = [target, source]
+      pendingDrop = null
 
       useProgram(render)
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null)
-      gl.viewport(0,0,element.width,element.height)
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.viewport(0, 0, element.width, element.height)
       gl.activeTexture(gl.TEXTURE0)
-      gl.bindTexture(gl.TEXTURE_2D,textures[source])
-      gl.uniform1i(uniform(render,'u_state'),0)
+      gl.bindTexture(gl.TEXTURE_2D, textures[source])
+      gl.uniform1i(uniform(render, 'u_state'), 0)
       gl.activeTexture(gl.TEXTURE1)
-      gl.bindTexture(gl.TEXTURE_2D,imageTexture)
-      gl.uniform1i(uniform(render,'u_image'),1)
-      gl.uniform2f(uniform(render,'u_texel'),1/stateSize,1/stateSize)
-      gl.uniform1f(uniform(render,'u_canvasAspect'),element.width/element.height)
-      gl.uniform1f(uniform(render,'u_imageAspect'),imageAspect)
-      gl.drawArrays(gl.TRIANGLES,0,6)
+      gl.bindTexture(gl.TEXTURE_2D, imageTexture)
+      gl.uniform1i(uniform(render, 'u_image'), 1)
+      gl.uniform2f(uniform(render, 'u_texel'), 1 / stateSize, 1 / stateSize)
+      gl.uniform1f(uniform(render, 'u_canvasAspect'), element.width / element.height)
+      gl.uniform1f(uniform(render, 'u_imageAspect'), imageAspect)
+      gl.drawArrays(gl.TRIANGLES, 0, 6)
     }
-    const draw=()=>{frame=0;renderFrame();frame=requestAnimationFrame(draw)}
-    const start=()=>{if(interactive&&!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
-    const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0}
-    const visibilityChange=()=>document.hidden?stop():start()
-    const handleResize=()=>{
-      if(!interactive&&innerWidth===viewportWidth)return
-      viewportWidth=innerWidth
+    const draw = () => {
+      frame = 0
+      renderFrame()
+      frame = requestAnimationFrame(draw)
+    }
+    const start = () => {
+      if (interactive && visible && !document.hidden && !frame) frame = requestAnimationFrame(draw)
+    }
+    const stop = () => {
+      if (frame) cancelAnimationFrame(frame)
+      frame = 0
+    }
+    const visibilityChange = () => document.hidden ? stop() : start()
+    const handleResize = () => {
+      const width = element.clientWidth
+      if (!interactive && width === viewportWidth) return
+      viewportWidth = width
       resize()
-      if(!interactive)renderFrame()
+      if (!interactive || !visible) renderFrame()
     }
-    if(interactive)start()
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? true
+      if (visible) start()
+      else stop()
+    }, {threshold: 0})
+    observer.observe(element)
+    const resizeObserver = new ResizeObserver(handleResize)
+    resizeObserver.observe(element)
+
+    if (interactive) start()
     else renderFrame()
-    addEventListener('resize',handleResize,{passive:true})
-    if(interactive){addEventListener('pointermove',pointerMove,{passive:true});document.documentElement.addEventListener('pointerleave',pointerLeave);document.addEventListener('visibilitychange',visibilityChange)}
-    return()=>{
+    if (interactive) {
+      addEventListener('pointermove', pointerMove, {passive: true})
+      document.documentElement.addEventListener('pointerleave', pointerLeave)
+      document.addEventListener('visibilitychange', visibilityChange)
+    }
+    return () => {
       stop()
-      removeEventListener('resize',handleResize)
-      if(interactive){removeEventListener('pointermove',pointerMove);document.documentElement.removeEventListener('pointerleave',pointerLeave);document.removeEventListener('visibilitychange',visibilityChange)}
-      textures.forEach(texture=>gl.deleteTexture(texture))
-      framebuffers.forEach(framebuffer=>gl.deleteFramebuffer(framebuffer))
+      observer.disconnect()
+      resizeObserver.disconnect()
+      if (interactive) {
+        removeEventListener('pointermove', pointerMove)
+        document.documentElement.removeEventListener('pointerleave', pointerLeave)
+        document.removeEventListener('visibilitychange', visibilityChange)
+      }
+      textures.forEach(texture => gl.deleteTexture(texture))
+      framebuffers.forEach(framebuffer => gl.deleteFramebuffer(framebuffer))
       gl.deleteTexture(imageTexture)
       gl.deleteBuffer(buffer)
       gl.deleteProgram(simulation)
       gl.deleteProgram(render)
     }
-  },[])
+  }, [])
 
-  return <canvas ref={canvas} className="signal-surface pointer-events-none fixed inset-0 -z-15 h-full w-full [filter:sepia(.28)_contrast(.88)_brightness(.58)] motion-reduce:hidden [[data-theme=light]_&]:opacity-42 [[data-theme=light]_&]:[filter:grayscale(.5)_sepia(.16)_contrast(.78)_brightness(1.16)]" aria-hidden="true"/>
+  return <canvas ref={canvas} className="signal-surface pointer-events-none absolute inset-0 h-full w-full [filter:sepia(.28)_contrast(.88)_brightness(.58)] motion-reduce:hidden [[data-theme=light]_&]:opacity-42 [[data-theme=light]_&]:[filter:grayscale(.5)_sepia(.16)_contrast(.78)_brightness(1.16)]" aria-hidden="true" />
 }

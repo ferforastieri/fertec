@@ -88,3 +88,14 @@ export type Revision = {
   value: string
   createdAt: string
 }
+
+export type Article = {
+  slug: string
+  title: string
+  summary: string
+  content: string
+  coverImage: string
+  publishedAt: string
+  updatedAt: string
+  draft: boolean
+}

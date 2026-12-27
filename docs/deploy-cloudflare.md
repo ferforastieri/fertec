@@ -13,9 +13,11 @@ npx wrangler d1 create fertec-content
 Copie o `database_id` que o comando devolve e troque `TROCAR-PELO-ID-DO-D1` em `wrangler.jsonc`.
 
 ```bash
-npm run db:migrate                                  # cria as tabelas no D1 remoto
+npm run db:migrate                                  # cria/atualiza as tabelas no D1 remoto (inclui artigos)
 npx wrangler secret put ADMIN_SETUP_TOKEN           # invente uma senha longa só para o primeiro acesso
 ```
+
+Em um D1 que já está em uso, rode `npm run db:migrate` depois de atualizar o código para aplicar a migração `0003_articles.sql` antes de publicar artigos pelo painel.
 
 ## Publicar
 

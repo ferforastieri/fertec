@@ -1,73 +1,97 @@
 {
-  "Navigation": {
+  "Meta": {
+    "title": "Fernando Forastieri | Engenheiro de Software Fullstack",
+    "description": "Portfólio de Fernando Forastieri, engenheiro de software fullstack. Currículo, experiência e projetos em React, Next.js, Node.js, IA e infraestrutura.",
+    "ogLocale": "pt_BR"
+  },
+  "Nav": {
     "main": "Navegação principal",
     "home": "Início",
-    "projects": "Projetos",
     "resume": "Currículo",
-    "contact": "Entrar em contato",
+    "projects": "Projetos",
+    "contact": "Contato",
     "theme": "Alternar tema",
-    "move": "Mover navegação",
-    "language": "Selecionar idioma",
-    "openMenu": "Abrir navegação",
-    "closeMenu": "Fechar navegação",
-    "pages": "Navegação entre páginas",
-    "previousPage": "Página anterior",
-    "nextPage": "Próxima página",
-    "portuguese": "Português",
-    "english": "Inglês",
-    "spanish": "Espanhol"
+    "backTop": "Voltar ao topo"
   },
-  "Home": {
+  "Hero": {
+    "eyebrow": "Engenheiro de Software Fullstack",
     "passion": "Apaixonado por interfaces, IA e Hardware",
-    "role": "Engenheiro da Computação\npós-graduado em Gestão de Projetos.",
-    "about": "Sistemas complexos, aplicativos mobile,\nAPIs REST e plataformas SaaS completas.",
-    "aboutLabel":"Resumo","resumeEyebrow": "Perfil profissional",
+    "portraitAlt": "Retrato de Fernando Forastieri",
+    "downloadCv": "Baixar currículo",
+    "generatingCv": "Gerando PDF...",
+    "viewResume": "Ver currículo",
+    "viewProjects": "Ver projetos",
+    "contact": "Entrar em contato",
+    "experienceLabel": "Anos de experiência",
+    "projectsLabel": "Projetos realizados",
+    "aboutLabel": "Resumo",
+    "resumeEyebrow": "Perfil profissional",
     "resumeIntro": "Experiência, formação e competências reunidas em uma página.",
     "resumeCta": "Ver currículo",
     "projectsCta": "Ver meus projetos",
-    "mobileProjectsCta": "Ver projetos",
-    "portraitAlt": "Retrato de Fernando Forastieri",
-    "scroll": "Ver experiência"
+    "scroll": "Ver experiência",
+    "contactCta": "Vamos conversar",
+    "metricsAria": "Indicadores profissionais"
   },
-  "Profile": {
-    "signature": "Fernando Forastieri",
-    "introduction": "Desenvolvedor fullstack com foco em gestão e experiência do usuário com IA.",
-    "cta": "Vamos conversar",
-    "eyebrow": "Contato e colaborações",
-    "base": "Base",
-    "location": "Sorocaba, SP · Brasil",
-    "write": "Escreva",
-    "networks": "Redes profissionais",
-    "home": "Voltar ao início",
-    "copyright": "Todos os direitos reservados."
-  },
-  "Metrics": {
-    "aria": "Indicadores profissionais",
-    "years": "Anos de experiência",
-    "projects": "Projetos realizados",
-    "drive": "Dedicação criativa"
-  },
-  "Experience": {
-    "eyebrow": "Trajetória profissional",
-    "title": "Experiência profissional.",
-    "resumeHint": "A versão completa está organizada em uma página",
-    "resumeCta": "Ver currículo completo",
-    "smart": {"company":"Smart S.A","position":"Desenvolvedor Fullstack","location":"Sorocaba, SP","period":"Jun 2023 — atual","summary":"Desenvolvimento de sistemas internos com React, Redux e Express, da concepção de funcionalidades aos testes, desempenho e boas práticas.","junior":"Júnior · jun 2023","pleno":"Pleno · promoção"},
-    "inet": {"company":"4iNet Operadora","position":"Técnico de Redes","location":"Sorocaba, SP","period":"Jan — Jul 2023","summary":"Configuração de redes e sistemas de comunicação, manutenção de equipamentos e suporte técnico."},
-    "getninjas": {"company":"GetNinjas","position":"Técnico em Informática","location":"São Paulo, Brasil","period":"2015 — 2023","summary":"Suporte a equipamentos e sistemas, redes locais, segurança e documentação técnica."}
+  "Resume": {
+    "eyebrow": "Currículo",
+    "title": "Currículo profissional",
+    "summary": "Resumo profissional",
+    "experience": "Experiência",
+    "education": "Formação",
+    "skills": "Competências",
+    "languages": "Idiomas",
+    "projects": "Projetos",
+    "contact": "Contato profissional",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "download": "Baixar currículo em PDF",
+    "generating": "Gerando PDF...",
+    "downloadFileName": "curriculo-fernando-forastieri.pdf",
+    "promotionJoiner": "a",
+    "parallelWithSystems": "Realizado simultaneamente com ADS",
+    "parallelWithComputer": "Realizado simultaneamente com Engenharia da Computação",
+    "skillGroups": {
+      "frontend": "Interfaces e produto",
+      "backend": "Backend e integrações",
+      "data": "Dados e serviços",
+      "delivery": "Entrega e infraestrutura",
+      "management": "Gestão e colaboração"
+    }
   },
   "Projects": {
-    "eyebrow":"Arquivo de projetos","title":"Sistemas que participei.","description":"Uma seleção de produtos pessoais e profissionais construídos entre interfaces, aplicativos, APIs e plataformas completas.","visit":"Visitar","private":"Projeto privado","details":"Ver detalhes","external":"Abrir projeto","scope":"Frentes do sistema","selected":"Projeto selecionado",
-    "groups":{"personal":"Projeto pessoal","professional":"Projeto profissional"},
-    "items":{"fertec":"Este portfólio: uma experiência editorial em Next.js com temas, idiomas e transições de terminal.","atacte":"Gerenciador pessoal de senhas e notas seguras com criptografia, autenticação em dois fatores e aplicativo móvel.","valk":"Biblioteca de componentes React com CLI, temas e componentes inteiramente customizáveis.","asicarus":"A reconstrução completa de um jogo online: cliente, launcher, API, portal, servidores distribuídos, dados e infraestrutura moderna.","vendedor":"Sistema de gestão para vendedores com pedidos, rotas, clientes, relatórios e aplicações web e mobile.","smart":"Plataforma de fidelidade com pontuação, resgates, campanhas, cartões-presente, relatórios e um painel administrativo completo.","parceiro":"Plataforma para distribuidores com estoque, distribuição, operação móvel e dashboard analítico.","pintor":"Ecossistema de produtos, cores e fidelidade com aplicativo móvel, painel web e serviços integrados.","dashboard":"Laboratório fullstack para dashboards, visualizações e experimentos com dados.","gabriel":"Site institucional de arquitetura construído em Next.js com princípios de Clean Architecture.","recomenda":"Sistema de recomendações com aplicativos, painel web, backend modular e serviço dedicado de notificações.","legrand":"Plataforma de catálogo, gestão e fidelidade com estado sincronizado e integrações de produto.","leoplus":"Programa de fidelidade com múltiplos parceiros, campanhas, resgates e integrações por APIs.","mimelie":"Comércio digital em monorepo com loja, painel, API transacional, domínio compartilhado e workers de integração.","miraj":"MMORPG reconstruído como plataforma com portal, launcher, cliente C++, API .NET e serviços de jogo distribuídos.","miriam":"Portfólio artístico em Vue com seis idiomas, galerias por categoria, currículo em PDF e SEO estático.","familia":"Aplicativo familiar em Flutter com backend modular, chat, memórias, listas, localização e notificações em tempo real.","clienterei":"Plataforma omnichannel de pedidos e benefícios com Clean Architecture, painel React, aplicativo Expo e múltiplas integrações.","imperio":"Ecossistema de delivery com aplicativo, loja web, painel, pagamentos, pedidos em tempo real e infraestrutura na GCP.","morelli":"Plataforma de fidelidade e sell-out com pontuação, prêmios, antifraude, leitura de comprovantes e operação administrativa.","rehau":"Programa de fidelidade com CQRS, OCR assíncrono de vendas, pontos, roleta, prêmios e resgates.","sw-platform":"Plataforma web do Clube Pro Pintor com fidelidade, treinamento, conteúdo, antifraude e relatórios.","vendedor-ia":"Assistente comercial com agente de IA, ferramentas de dados, RAG, relatórios, alertas e agendamentos."}
+    "eyebrow": "Projetos",
+    "title": "Projetos selecionados",
+    "description": "Produtos pessoais e profissionais que construí ao longo da carreira, entre interfaces, aplicativos, APIs e plataformas completas.",
+    "all": "Todos",
+    "personal": "Pessoais",
+    "professional": "Profissionais",
+    "groups": {
+      "personal": "Projeto pessoal",
+      "professional": "Projeto profissional"
+    },
+    "visit": "Visitar projeto",
+    "technologies": "Tecnologias",
+    "empty": "Nenhum projeto publicado ainda.",
+    "showAll": "Mostrar todos ({count})",
+    "showLess": "Mostrar menos"
   },
-  "ProjectDetail":{"back":"Todos os projetos","eyebrow":"Estrutura do repositório","title":"Por dentro do projeto.","description":"Uma fotografia da organização real do código local. Clique nas pastas para abrir e fechar cada camada.","descriptionReconstructed":"Uma reconstrução arquitetural baseada no projeto histórico; o repositório não está disponível localmente. Clique nas pastas para explorar.","services":"Serviços e aplicações","technologies":"Tecnologias utilizadas","visit":"Visitar projeto","systemEyebrow":"Leitura do sistema","systemTitle":"Arquitetura em operação.","flow":"Fluxo principal","decisions":"Decisões de engenharia"},
-  "Resume": {
-    "eyebrow":"Currículo profissional","title":"Fernando Forastieri","role":"Engenheiro de Software · Fullstack","location":"Sorocaba, São Paulo · Brasil","contact":"Contato profissional","portraitAlt":"Retrato de Fernando Forastieri",
-    "summaryEyebrow":"Objetivo","summary":"Construo produtos digitais completos, conectando interfaces cuidadosas, APIs, aplicativos mobile, dados e infraestrutura. Minha formação em engenharia, software e inteligência artificial sustenta decisões técnicas sem perder o foco na experiência humana.",
-    "experience":"Experiência","education":"Formação","parallelWithSystems":"Realizado simultaneamente com ADS","parallelWithComputer":"Realizado simultaneamente com Engenharia da Computação","skills":"Competências","projects":"Projetos","languages":"Idiomas","languageItems":{"portuguese":{"name":"Português","level":"Nativo","cefr":"C2"},"english":{"name":"Inglês","level":"Intermediário","cefr":"B1"}},"email":"E-mail","linkedin":"LinkedIn","github":"GitHub","download":"Baixar currículo em PDF","generating":"Gerando PDF...","downloadFileName":"curriculo-fernando-forastieri.pdf",
-    "experiences":{"smart":{"company":"Smart S.A","role":"Desenvolvedor Fullstack · Júnior → Pleno","location":"Sorocaba, SP","period":"Jun 2023 — atual","description":"Desenvolvimento de plataformas web e mobile, APIs e sistemas internos. Atuação da definição de funcionalidades à arquitetura, testes, desempenho, integrações e evolução de produtos."},"inet":{"company":"4iNet Operadora","role":"Técnico de Redes","location":"Sorocaba, SP","period":"Jan — Jul 2023","description":"Configuração e manutenção de redes e sistemas de comunicação, suporte técnico, conectividade e resolução de incidentes de infraestrutura."},"getninjas":{"company":"GetNinjas","role":"Técnico em Informática","location":"São Paulo, Brasil","period":"2015 — 2023","description":"Suporte de hardware e software, instalação de redes locais, manutenção, segurança e documentação técnica para clientes."}},
-    "educationItems":{"administration":{"course":"Técnico em Administração","school":"Colégio Apolo","period":"Jan 2015 — Dez 2017"},"it":{"course":"Técnico em Informática","school":"ETEC Fernando Prestes","period":"Jan 2017 — Dez 2019"},"systems":{"course":"Análise e Desenvolvimento de Sistemas","school":"Universidade Paulista · UNIP","period":"Jan 2019 — Dez 2022"},"computer":{"course":"Engenharia da Computação","school":"Centro Universitário Facens","period":"Jan 2017 — Dez 2023"},"ai":{"course":"Pós-graduação em Inteligência Artificial","school":"Universidade Paulista · UNIP Sorocaba","period":"Jan 2022 — Dez 2024"},"projectManagement":{"course":"Mestrado em Gestão de Projetos em TI","school":"Fundação Getulio Vargas · FGV","period":"Jan 2024 — atual"}},
-    "skillGroups":{"frontend":"Interfaces e produto","backend":"Backend e integrações","data":"Dados e serviços","delivery":"Entrega e infraestrutura","management":"Gestão e colaboração"}
+  "Footer": {
+    "eyebrow": "Contato",
+    "title": "Vamos conversar.",
+    "text": "Para oportunidades, projetos ou uma conversa sobre engenharia de software, fale comigo por e-mail ou LinkedIn.",
+    "location": "Localização",
+    "networks": "Redes profissionais",
+    "rights": "Todos os direitos reservados."
+  },
+  "Article": {
+    "eyebrow": "Artigo",
+    "back": "Voltar ao início",
+    "readingTime": "{minutes} min de leitura",
+    "published": "Publicado em {date}",
+    "updated": "Atualizado em {date}",
+    "notFoundTitle": "Artigo não encontrado",
+    "notFoundText": "O link pode estar incorreto ou o artigo não está mais disponível."
   }
 }

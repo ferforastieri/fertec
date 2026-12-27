@@ -1,7 +1,6 @@
 import {getDb} from '@/lib/db'
 import {seedProjects, seedSite} from './seed'
 import type {Project, Revision, SiteContent} from './types'
-import {withTree, type ProjectWithTree} from './trees'
 
 export const SITE_DOC = 'site' as const
 export const PROJECTS_DOC = 'projects' as const
@@ -46,10 +45,6 @@ export async function getSite(): Promise<SiteContent> {
 export async function getProjects(): Promise<Project[]> {
   const stored = await readDoc<Project[]>(PROJECTS_DOC)
   return sanitizeProjects(stored?.length ? stored : seedProjects)
-}
-
-export async function getProjectsWithTrees(): Promise<ProjectWithTree[]> {
-  return (await getProjects()).map(withTree)
 }
 
 const SAFE_PROTOCOL = /^https?:\/\//i

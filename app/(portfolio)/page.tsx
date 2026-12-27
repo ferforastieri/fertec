@@ -1,3 +1,7 @@
-import {PortfolioHome} from './_components/portfolio-home'
+import {LandingPage} from './_components/landing-page'
 
-export default function PortfolioPage(){return <PortfolioHome/>}
+export const dynamic = 'force-dynamic'
+
+export default function PortfolioPage() {
+  return <LandingPage />
+}
