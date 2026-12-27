@@ -23,19 +23,19 @@ export function ResumeSection() {
   const site = useSite()
   const t = useTranslations('Resume')
   const {download, exporting} = useResumeDownload()
-  const pillBase = 'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-4 text-[11px] font-bold tracking-[.1em] uppercase no-underline transition-colors disabled:cursor-wait disabled:opacity-60'
+  const pillBase = 'inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border px-4 text-[11px] font-bold tracking-[.1em] uppercase no-underline transition-colors disabled:cursor-wait disabled:opacity-60 sm:min-h-10 sm:w-auto'
   const pill = `${pillBase} border-line-strong text-paper hover:bg-paper hover:text-ink`
   const solidPill = `${pillBase} border-paper bg-paper text-ink hover:opacity-85`
 
   return (
     <section id="curriculo" aria-labelledby="resume-title" className="border-t border-line">
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 md:px-8 md:py-20">
-        <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="page-container py-14 md:py-20">
+        <header className="flex w-full flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-6">
           <div>
             <p className="m-0 text-xs font-bold tracking-[.2em] uppercase text-muted">{t('eyebrow')}</p>
             <h2 id="resume-title" className="mt-2 mb-0 font-display text-[clamp(2.5rem,7vw,4rem)] leading-[.95] font-normal tracking-[-.03em] text-paper">{site.copy.resumeEyebrow || t('title')}</h2>
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
             <a className={pill} href={`mailto:${site.contacts.email}`}>{t('email')} <span aria-hidden="true">↗</span></a>
             <a className={pill} href={site.contacts.linkedin} target="_blank" rel="noreferrer">{t('linkedin')} <span aria-hidden="true">↗</span></a>
             <button className={solidPill} type="button" onClick={download} disabled={exporting}>
@@ -62,7 +62,7 @@ export function ResumeSection() {
                 return (
                   <article className="relative border-l border-line pl-5 last:pb-0" key={entry.id}>
                     <span className="absolute top-1.5 -left-[4px] h-[7px] w-[7px] rounded-full bg-paper" aria-hidden="true" />
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4 sm:gap-y-1">
                       <p className="m-0 text-xs font-bold tracking-[.14em] uppercase text-muted">{entry.company}</p>
                       <p className="m-0 text-sm text-muted">{entry.period}</p>
                     </div>

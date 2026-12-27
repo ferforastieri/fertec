@@ -23,7 +23,15 @@
     "viewProjects": "View projects",
     "contact": "Get in touch",
     "experienceLabel": "Years of experience",
-    "projectsLabel": "Projects completed"
+    "projectsLabel": "Projects completed",
+    "aboutLabel": "Summary",
+    "resumeEyebrow": "Professional profile",
+    "resumeIntro": "Experience, education and skills gathered in one place.",
+    "resumeCta": "View resume",
+    "projectsCta": "View my projects",
+    "scroll": "View experience",
+    "contactCta": "Let's talk",
+    "metricsAria": "Career highlights"
   },
   "Resume": {
     "eyebrow": "Resume",
@@ -33,6 +41,7 @@
     "education": "Education",
     "skills": "Skills",
     "languages": "Languages",
+    "projects": "Projects",
     "contact": "Professional contact",
     "email": "Email",
     "linkedin": "LinkedIn",
